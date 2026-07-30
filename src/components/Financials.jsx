@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 import { FINANCIAL_CHART_DATA, FINANCIAL_KPIS } from '../data/content';
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement,
-  LineElement, PointElement, Filler, Tooltip, Legend,
+  LineElement, PointElement, Filler, Tooltip, Legend, BarController, LineController,
 } from 'chart.js';
 import { Chart } from 'react-chartjs-2';
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, Filler, Tooltip, Legend);
+ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, Filler, Tooltip, Legend, BarController, LineController);
 
 const chartOptions = {
   responsive: true,
