@@ -107,7 +107,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; }
   padding: 0.28rem 0.75rem;
   border-radius: 4px;
 }
-.hc-nav-actions { display: flex; align-items: center; gap: 0.65rem; }
+.hc-nav-actions { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
 .hc-hamburger {
   display: none;
   background: var(--surface);
@@ -133,6 +133,12 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; }
 @media (max-width: 960px) {
   .hc-nav-links, .hc-nav-mode-pill { display: none; }
   .hc-hamburger { display: inline-flex; }
+}
+@media (max-width: 560px) {
+  .hc-nav-actions .hc-btn-primary,
+  .hc-nav-actions .hc-btn-ghost {
+    display: none;
+  }
 }
 
 /* ─── BUTTONS ──────────────────────────────────────────── */
