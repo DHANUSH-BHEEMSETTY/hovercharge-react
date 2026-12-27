@@ -1,20 +1,23 @@
 # HoverCharge ⚡
 
-HoverCharge is an AI-powered EV charging platform designed to eliminate range anxiety in India. This project is a modern, responsive React landing page showcasing the problem, market size, features, financials, roadmap, and the team.
+HoverCharge is an on-demand mobile EV charging and station-aware AI route planning platform built to eliminate range anxiety in India.
 
-## Features
-- **AI Smart Tools**: Embedded Google Gemini AI integration to answer questions, check compatibility, and plan trips.
-- **Scroll Animations**: Smooth intersection observers and parallax text marquee effects.
-- **Modern UI/UX**: Brutalist, high-contrast dark mode design with sleek typography.
-- **Responsive**: Fully optimized for mobile, tablet, and desktop views.
+> **Status:** Interactive Prototype Stage — Mobile App & Fleet Operations are currently in active development.
+
+## Highlights
+- **Editorial Automotive & Energy-Tech UI**: Stone-gray (`#F5F4EF`), deep graphite (`#141619`), high-voltage volt-lime (`#C8F34B`), and amber (`#D97706`) design system with `Space Grotesk`, `Plus Jakarta Sans`, and `JetBrains Mono`.
+- **Interactive EV + Mobile Van Scene (`EvChargeScene.jsx`)**: Custom animated highway/roadside simulation showing a stranded EV (14% SoC) sending an SOS pulse, a HoverCharge 50 kW DC mobile van arriving and charging (`14% → 80%` with live kW & ₹ readout), plus a toggleable **Route Reroute** mode around offline chargers.
+- **Interactive Web Prototype (`HoverChargeApp.jsx`)**:
+  - Real browser geolocation (`navigator.geolocation`) and global city/address search (OpenStreetMap Nominatim / optional Google Maps Geocoding).
+  - Interactive Leaflet + OpenStreetMap map with user EV pin, nearby simulated mobile vans, and dynamic route waypoints that reroute when stations are toggled Available/Busy/Offline.
+  - Transparent unit-economics calculator (`₹22/kWh + ₹149 dispatch`, `₹499/mo` Priority Pass) and AI Copilot (Google Gemini API with local fallback).
 
 ## Tech Stack
-- React 19
-- Vite
-- Vanilla CSS (Glassmorphism & CSS Variables)
-- Chart.js (Financials & Market visualization)
-- EmailJS (Contact form handling)
-- Google Gemini API
+- React 19 + Vite
+- Framer Motion + Lucide React
+- Leaflet + OpenStreetMap
+- Chart.js (`react-chartjs-2`)
+- EmailJS + Google Gemini API
 
 ## Local Development Setup
 
@@ -23,14 +26,14 @@ HoverCharge is an AI-powered EV charging platform designed to eliminate range an
    npm install
    ```
 
-2. **Environment Setup**
-   - Copy the example environment file:
-     ```bash
-     cp .env.example .env
-     ```
-   - Open `.env` and add your Google Gemini API key:
+2. **Environment Setup (Optional)**
+   - Copy `.env.example` to `.env` if you want to configure optional keys:
      ```env
-     VITE_GEMINI_API_KEY=your_actual_api_key_here
+     VITE_GEMINI_API_KEY=your_gemini_api_key
+     VITE_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
+     VITE_EMAILJS_SERVICE_ID=your_service_id
+     VITE_EMAILJS_TEMPLATE_ID=your_template_id
+     VITE_EMAILJS_PUBLIC_KEY=your_public_key
      ```
 
 3. **Run the Development Server**
@@ -39,14 +42,14 @@ HoverCharge is an AI-powered EV charging platform designed to eliminate range an
    ```
    The site will be available at `http://localhost:5173`.
 
-## Deployment (Render)
+## Deployment (Render Static Site)
 
-This project is configured to deploy easily as a **Static Site** on Render.
+This repository is configured for **Render Static Site** deployment (including `public/_redirects` for SPA routing):
 
-1. Connect this GitHub repository to Render.
-2. Set the Build Command: `npm run build`
-3. Set the Publish Directory: `dist`
-4. Add the `VITE_GEMINI_API_KEY` environment variable in the Render dashboard.
+1. Connect `https://github.com/DHANUSH-BHEEMSETTY/hovercharge-react` to Render as a **Static Site**.
+2. **Build Command:** `npm run build`
+3. **Publish Directory:** `dist`
+4. *(Optional)* Add `VITE_GEMINI_API_KEY` or EmailJS environment variables in the Render dashboard.
 
 ---
-*Built at VIT-AP University, Amaravati.*
+*Sole Founder: **Dhanush Bheemsetty** · 1st Place Winner, VLaunch Pad 2025 (IIEC · VIT-AP University, Amaravati).*

@@ -1,0 +1,209 @@
+/* Scoped styles for HoverChargeApp prototype, geolocation bar, banner & Leaflet map */
+
+.hc-proto-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1.15rem;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+  color: inherit;
+  font-size: 0.85rem;
+}
+
+.hc-proto-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+
+.hc-proto-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hc-proto-banner-sub {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+/* Geolocation & Search Toolbar */
+.hc-loc-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.hc-loc-search-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hc-loc-search-form {
+  display: flex;
+  flex: 1 1 240px;
+  gap: 0.45rem;
+}
+
+.hc-loc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: #10b981;
+  color: #090d16;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.hc-loc-btn:hover {
+  opacity: 0.9;
+}
+
+.hc-loc-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.hc-loc-search-btn {
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: rgba(148, 163, 184, 0.2);
+  color: inherit;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.hc-loc-coords {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.hc-loc-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.4rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+}
+
+.hc-loc-result-item {
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  background: transparent;
+  color: #f8fafc;
+}
+
+.hc-loc-result-item:hover {
+  background: rgba(200, 243, 75, 0.16);
+}
+
+.hc-loc-error {
+  font-size: 0.8rem;
+  color: #f43f5e;
+}
+
+/* Leaflet Map Container & Custom Pins */
+.hc-leaflet-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  margin-bottom: 1rem;
+}
+
+.hc-leaflet-container {
+  width: 100%;
+  height: 300px;
+  background: #1e293b;
+  z-index: 1;
+}
+
+.hc-leaflet-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.hc-pin-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hc-pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2.5px solid #141619;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.hc-pin-wrap.is-pulsing .hc-pin-dot {
+  box-shadow: 0 0 0 5px rgba(200, 243, 75, 0.35), 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.hc-pin-tag {
+  margin-left: 5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.hc-van-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.hc-van-chip {
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.08);
+  color: inherit;
+  font-size: 0.78rem;
+}
+
+.hc-van-chip.active {
+  border-color: #06b6d4;
+  background: rgba(6, 182, 212, 0.14);
+}

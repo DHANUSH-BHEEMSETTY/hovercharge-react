@@ -1,81 +1,106 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
+import { Menu, X, Zap, ArrowRight, ArrowLeft } from 'lucide-react';
 import { NAV_LINKS } from '../data/content';
 
-export default function Navbar() {
+export default function Navbar({ mode, onSwitchMode }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState('');
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-      const ids = NAV_LINKS.map(l => l.href.replace('#', ''));
-      for (const id of [...ids].reverse()) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 100) { setActiveId(id); break; }
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <>
-      {/* Ticker */}
-      <div className="ticker" aria-hidden="true">
-        <div className="ticker-rail">
-          {Array(3).fill(null).map((_, i) => (
-            <span key={i}>
-              ● AI-POWERED EV CHARGING —&nbsp;<b>ELIMINATING RANGE ANXIETY</b>&nbsp;— ON-DEMAND MOBILE VANS — REAL-TIME STATION DATA — AI ROUTING — BENGALURU PILOT — SMART EV ECOSYSTEM — IOT MONITORING — ₹1.75M PROJECTED REVENUE — &nbsp;
-            </span>
-          ))}
+    <header className={`hc-nav${scrolled ? ' scrolled' : ''}`}>
+      <div className="hc-nav-inner">
+        <button
+          type="button"
+          className="hc-brand"
+          onClick={() => {
+            onSwitchMode('landing');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          <span className="hc-brand-icon">
+            <Zap size={15} strokeWidth={2.5} />
+          </span>
+          <span>
+            Hover<strong>Charge</strong>
+          </span>
+        </button>
+
+        {mode === 'landing' ? (
+          <nav className="hc-nav-links" aria-label="Primary">
+            {NAV_LINKS.map((l) => (
+              <a key={l.href} href={l.href} className="hc-nav-link">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        ) : (
+          <div className="hc-nav-mode-pill">
+            INTERACTIVE PROTOTYPE · IN DEVELOPMENT
+          </div>
+        )}
+
+        <div className="hc-nav-actions">
+          {mode === 'landing' ? (
+            <button
+              type="button"
+              className="hc-btn-primary hc-btn-sm"
+              onClick={() => onSwitchMode('app')}
+            >
+              Launch Prototype <ArrowRight size={15} />
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="hc-btn-ghost hc-btn-sm"
+              onClick={() => onSwitchMode('landing')}
+            >
+              <ArrowLeft size={15} /> Back to Overview
+            </button>
+          )}
+
+          <button
+            type="button"
+            className="hc-hamburger"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
 
-      {/* Nav */}
-      <nav className="navbar">
-        <div className="navbar-inner">
-          <div className="wordmark">HOVER<span className="dot">●</span>CHARGE</div>
-
-          <div className="nav-links">
-            {NAV_LINKS.map(l => (
+      {menuOpen && (
+        <div className="hc-mobile-drawer">
+          {mode === 'landing' &&
+            NAV_LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className={`nav-link${activeId === l.href.replace('#', '') ? ' active' : ''}`}
+                className="hc-mobile-link"
+                onClick={() => setMenuOpen(false)}
               >
                 {l.label}
               </a>
             ))}
-          </div>
-
-          <a href="#contact" className="nav-cta">Get in Touch →</a>
-
           <button
-            className="hamburger"
-            onClick={() => setMenuOpen(o => !o)}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            type="button"
+            className="hc-btn-primary"
+            style={{ width: '100%', marginTop: '0.5rem' }}
+            onClick={() => {
+              setMenuOpen(false);
+              onSwitchMode(mode === 'landing' ? 'app' : 'landing');
+            }}
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              {menuOpen
-                ? <><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>
-                : <><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></>
-              }
-            </svg>
+            {mode === 'landing' ? 'Launch Prototype →' : '← Back to Overview'}
           </button>
         </div>
-
-        <div className={`mobile-menu${menuOpen ? ' open' : ''}`}>
-          {NAV_LINKS.map(l => (
-            <a key={l.href} href={l.href} className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
-              {l.label}
-            </a>
-          ))}
-          <a href="#contact" className="mobile-nav-link" style={{ color: 'var(--lime)', fontWeight: 700 }} onClick={() => setMenuOpen(false)}>
-            Get in Touch →
-          </a>
-        </div>
-      </nav>
-    </>
+      )}
+    </header>
   );
 }
